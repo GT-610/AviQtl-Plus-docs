@@ -164,10 +164,11 @@ for environments that provide the matching GNU Rust target and dependencies.
 ## Toolchain
 
 The Rust version is pinned in `rust-toolchain.toml`, and CI uses
-`dtolnay/rust-toolchain@1.100.0`. Make sure the pinned toolchain is the one on
-`PATH`: a newer `cargo` from a system package manager takes precedence over the
-`rustup` shim and can turn deprecation lints into build failures. Check
-`cargo --version` before trusting a result.
+`dtolnay/rust-toolchain@1.100`. Both name the 1.100 release line rather than a
+patch, so a new 1.100.x is picked up without editing either file. Make sure the
+pinned toolchain is the one on `PATH`: a newer `cargo` from a system package
+manager takes precedence over the `rustup` shim and can turn deprecation lints
+into build failures. Check `cargo --version` before trusting a result.
 
 ## Tests and quality checks
 
