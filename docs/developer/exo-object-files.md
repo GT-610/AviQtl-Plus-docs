@@ -171,10 +171,11 @@ What runs today:
 | `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
 | `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
+| `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the current resource onto the quad; the affine its three corners define is exact for parallelograms and pads edges for general quads. Table/vertex-list forms fail as unsupported |
 | `obj.setoption("blend", …)`, `("drawtarget", …)` | `add`/`sub`/`multiply`/`screen` blend per draw; the virtual buffer is recorded but has no pixels yet |
 | `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
-| `obj.getvalue`, `obj.drawpoly`, pixel access, buffers, media loads | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+| `obj.getvalue`, pixel access, buffers, media loads, `obj.drawpoly` table forms | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
 
