@@ -103,6 +103,7 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | `obj.trackN`、`checkN`、`param`、`frame`、`time`、`totalframe`、`screen_w/h`、`layer`、`index`、`num` | 按帧提供 |
 | `--dialog` 值（`spacex`、`color1` 等） | 运行前设为全局变量，物件的存储值优先于条目声明的默认值 |
 | `obj.load("figure", …)` | 两种语言包的内建图形；`size` 即绘制半径（半宽） |
+| `obj.load("image", path)` | 相对脚本目录与包脚本根解析；文件缺失时不绘制 |
 | `obj.load("text", …)`、`obj.setfont`、装饰 1–6 | 走共享文本光栅化器；`speed`/`time` 截取已显示字符 |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | 每帧可多次绘制，按发出顺序；只加载不绘制时末尾自动绘制 |
 | `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | 将当前资源映射到四边形；三角确定的仿射对平行四边形精确，一般四边形边缘取近似。表/顶点列表形式按不支持失败 |
@@ -112,7 +113,7 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | `obj.getvalue("x"…"alpha", "zoom")`、轨道条读取 | 物件本帧求值后的标准绘制输出；`zoom` 保持 `obj.getvalue` 的 100 基准单位 |
 | `obj.setanchor` | 编辑器锚点：存储值已经通过参数注入到达，渲染期无事可做 |
 | `obj.copybuffer`（obj ↔ tmp/cache）、`obj.load("tempbuffer")` | 缓冲随绘制顺序排布：tempbuffer 绘制落入虚拟缓冲，传输在物件图像与命名缓存之间复制 |
-| `obj.getvalue`、像素访问、帧缓冲、媒体加载、`obj.drawpoly` 表形式 | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
+| `obj.getvalue`（当前值以外）、像素访问、帧缓冲、`obj.load("movie")`、`obj.drawpoly` 表形式 | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
 
 如实列出的差距，而非静默近似：
 

@@ -170,6 +170,7 @@ What runs today:
 | `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
 | `--dialog` values (`spacex`, `color1`, …) | Set as globals before the run, stored values over the entry's declared defaults |
 | `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
+| `obj.load("image", path)` | Resolved against the script's directory and the package's script root; a missing file stamps nothing |
 | `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
 | `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the current resource onto the quad; the affine its three corners define is exact for parallelograms and pads edges for general quads. Table/vertex-list forms fail as unsupported |
@@ -179,7 +180,7 @@ What runs today:
 | `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
 | `obj.setanchor` | An editor affordance: the stored values already arrived through the parameter injection, so rendering does nothing |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
-| `obj.getvalue`, pixel access, the frame buffer, media loads, `obj.drawpoly` table forms | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+| `obj.getvalue` (beyond the current values), pixel access, the frame buffer, `obj.load("movie")`, `obj.drawpoly` table forms | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
 
