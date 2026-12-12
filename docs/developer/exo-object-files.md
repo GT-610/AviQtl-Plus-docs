@@ -24,8 +24,10 @@ whatever Freya NLE can express and ExEdit cannot, so Freya NLE does not write on
   rate, audio rate, and length come from the file, then imports its objects into the first
   scene, which is what AviUtl's "new project from object file" does.
 
-These commands work on the object file only. They do not execute ExEdit scripts, and they
-do not make Freya NLE load AviUtl plugins.
+These commands work on the object file and the configured AviUtl package: a custom
+object whose script the package carries is imported as a running ExEdit script (see
+[ExEdit script execution](#exedit-script-execution) below). They do not make Freya NLE
+load AviUtl plugins.
 
 ## What the format contains
 
@@ -118,7 +120,8 @@ data. It appears in the effect stack, and does nothing to the picture.
 
 A placeholder is a record rather than a working effect: its job is to keep what the file said
 visible and intact inside the project, so the same material can be carried on later — by saving
-it as a fragment, or by whatever runs ExEdit scripts in the future.
+it as a fragment, or by a runtime that learns to run it. Custom objects are no longer
+placeholders when their script is installed: they run (see below).
 
 A placeholder is inspectable: selecting it shows read-only rows for everything the importer
 kept, including the script identifier and each preserved key. The rows are marked unsupported
@@ -143,10 +146,53 @@ the frame-buffer capture. They carry no artist intent and AviUtl never shows the
 entries. They are skipped: adding them to the stack would show a filter AviUtl never
 displayed, and they carry nothing a renderer needs.
 
+## ExEdit script execution
+
+A カスタムオブジェクト / 自定义物件 whose script the configured package carries is
+imported as a clip of type `aviutl_script` instead of a placeholder. The clip's own
+effect holds the script's Lua body, its track and check values, the `--param` block,
+and the two module roots ExEdit's own `package.path` searches, so the script and its
+context travel with the project.
+
+At render time the bake produces a `ScriptRenderPlan` per frame and the preview worker
+runs the script in a sandbox — the same contract the motion runtime proved: a fresh Lua
+5.1 VM per call, an instruction budget, `require` restricted to the two module roots,
+and `pcall`/`load`/`math.random` removed so a budget exhaustion cannot be caught and no
+nondeterminism can enter the render. The draws the script emits are rasterized into a
+scene-sized texture and composited under the object's own transform and effect stack.
+
+What runs today:
+
+| API | State |
+| --- | --- |
+| `obj.ox…rz`, `zoom`, `aspect`, `alpha`, `cx`/`cy`/`cz` | Read and written; each draw snapshots the state |
+| `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
+| `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
+| `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |
+| `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
+| `obj.setoption("blend", …)`, `("drawtarget", …)` | `add`/`sub`/`multiply`/`screen` blend per draw; the virtual buffer is recorded but has no pixels yet |
+| `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
+| `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
+| `obj.getvalue`, `obj.drawpoly`, pixel access, buffers, media loads | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+
+Honest gaps, not silent approximations:
+
+- Text loads report `obj.w`/`obj.h` as 0 (fonts measure in the render crate; three of
+  the shipped package's eight text-loading scripts read them).
+- ExEdit's 減算 blend has no rasterizer equivalent and uses the nearest mode.
+- Vertical writing (align 9 and above) fails the draw rather than rendering a
+  horizontal guess.
+- An ExEdit2 `*2` script imports as a placeholder: it runs against the ExEdit2 API
+  surface, which this runtime does not carry.
+
+A script that fails at decode surfaces as `clip #N (ExEdit script name): error`, the
+same contract as a failed media decode, so a picture that differs from AviUtl is
+visible and named rather than silently approximated.
+
 ## Limitations worth knowing
 
-- **Scripts are not executed.** ExEdit scripts are Lua programs with their own API; running
-  them is a separate feature, so their output cannot be reproduced yet.
+- **Animation-effect and scene-change scripts are not executed.** Only custom objects run
+  (see below); an アニメーション効果 script still imports as a placeholder.
 - **Motion identity is approximate.** A trackbar's motion is stored as a label inside an
   easing script, not as a curve identifier. Labels that clearly mean linear, accelerate,
   decelerate, or both are converted; anything else becomes linear and keeps its original
