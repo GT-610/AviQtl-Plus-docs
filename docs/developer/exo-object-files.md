@@ -175,6 +175,8 @@ What runs today:
 | `obj.setoption("blend", …)`, `("drawtarget", …)` | `add`/`sub`/`multiply`/`screen` blend per draw; `tempbuffer` draws land in the virtual buffer |
 | `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
+| `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
+| `obj.setanchor` | An editor affordance: the stored values already arrived through the parameter injection, so rendering does nothing |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
 | `obj.getvalue`, pixel access, the frame buffer, media loads, `obj.drawpoly` table forms | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 

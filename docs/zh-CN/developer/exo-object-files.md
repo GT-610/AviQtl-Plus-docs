@@ -109,6 +109,8 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | `obj.setoption("blend", …)`、`("drawtarget", …)` | `add`/`sub`/`multiply`/`screen` 按绘制混合；`tempbuffer` 绘制落入虚拟缓冲 |
 | `obj.effect(...)` 及其他 `setoption` | 记录为数据供特效栈使用；绘制暂不据此行动 |
 | `obj.rand` / `rand` | 按物件、帧、种子确定——ExEdit 文档保证的性质——但序列是本运行时自己的 |
+| `obj.getvalue("x"…"alpha", "zoom")`、轨道条读取 | 物件本帧求值后的标准绘制输出；`zoom` 保持 `obj.getvalue` 的 100 基准单位 |
+| `obj.setanchor` | 编辑器锚点：存储值已经通过参数注入到达，渲染期无事可做 |
 | `obj.copybuffer`（obj ↔ tmp/cache）、`obj.load("tempbuffer")` | 缓冲随绘制顺序排布：tempbuffer 绘制落入虚拟缓冲，传输在物件图像与命名缓存之间复制 |
 | `obj.getvalue`、像素访问、帧缓冲、媒体加载、`obj.drawpoly` 表形式 | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
 
