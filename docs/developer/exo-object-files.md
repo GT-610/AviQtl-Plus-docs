@@ -25,7 +25,8 @@ whatever Freya NLE can express and ExEdit cannot, so Freya NLE does not write on
   scene, which is what AviUtl's "new project from object file" does.
 
 These commands work on the object file and the configured AviUtl package: a custom
-object whose script the package carries is imported as a running ExEdit script (see
+object whose script the package carries is imported as a running ExEdit script, and an
+animation effect whose script resolves runs as a transform mutation (see
 [ExEdit script execution](#exedit-script-execution) below). They do not make Freya NLE
 load AviUtl plugins.
 
@@ -194,10 +195,27 @@ A script that fails at decode surfaces as `clip #N (ExEdit script name): error`,
 same contract as a failed media decode, so a picture that differs from AviUtl is
 visible and named rather than silently approximated.
 
+### Animation effects
+
+An アニメーション効果 filter whose script the package carries imports as an
+`aviutl_anm_script` effect in the stack position the file gave it. At bake time the
+script runs with `obj` starting at ExEdit's animation state — offsets zero, zoom and
+alpha at one — and `obj.getvalue` reading the object's own standard-drawing outputs.
+What it mutates folds into the layer transform: `ox…rz` add, `zoom` and `alpha`
+multiply. Chained scripts each read the same base and their mutations accumulate.
+
+An animation script that fails or emits draws leaves the transform untouched — the
+effect does not apply, which is what a placeholder did — because a script that draws
+replaces the object's picture rather than moving it, and that path is not carried
+here. The pivot mutations (`cx`/`cy`/`cz`) are not applied either.
+
+Against the CN package, 205 of the 838 animation entries evaluate as mutations with
+neutral parameters; the rest fail on the same named gaps as custom objects.
+
 ## Limitations worth knowing
 
-- **Animation-effect and scene-change scripts are not executed.** Only custom objects run
-  (see below); an アニメーション効果 script still imports as a placeholder.
+- **Scene-change scripts are not executed.** Custom objects and animation effects run
+  (see below); a シーンチェンジ script still imports as a placeholder.
 - **Motion identity is approximate.** A trackbar's motion is stored as a label inside an
   easing script, not as a curve identifier. Labels that clearly mean linear, accelerate,
   decelerate, or both are converted; anything else becomes linear and keeps its original
