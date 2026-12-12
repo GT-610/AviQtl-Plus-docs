@@ -167,6 +167,7 @@ What runs today:
 | --- | --- |
 | `obj.ox…rz`, `zoom`, `aspect`, `alpha`, `cx`/`cy`/`cz` | Read and written; each draw snapshots the state |
 | `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
+| `--dialog` values (`spacex`, `color1`, …) | Set as globals before the run, stored values over the entry's declared defaults |
 | `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
 | `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
