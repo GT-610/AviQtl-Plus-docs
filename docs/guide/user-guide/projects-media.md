@@ -71,7 +71,9 @@ have no AviUtl equivalent, so it is the way work moves between Freya NLE project
 
 AviUtl object files (`.exo`) can be imported, but not written: **File → Import AviUtl
 Object File (Compatibility)…** brings AviUtl material in, and the report says what it
-translated and what it had to keep as a disabled placeholder.
+translated, what runs as an ExEdit script (a custom object or animation effect whose
+script the configured package carries), and what it had to keep as a disabled
+placeholder.
 
 ## Save habits
 
