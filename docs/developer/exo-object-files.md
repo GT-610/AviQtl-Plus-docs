@@ -192,6 +192,11 @@ Honest gaps, not silent approximations:
 - An ExEdit2 `*2` script imports as a placeholder: it runs against the ExEdit2 API
   surface, which this runtime does not carry.
 
+A running script's trackbars and checkboxes are ordinary editable parameters: the
+import writes each value flat beside the raw preserved maps, so the object settings
+panel edits them, undo works, and keyframing a trackbar animates it — the bake reads
+the evaluated value each frame.
+
 A script that fails at decode surfaces as `clip #N (ExEdit script name): error`, the
 same contract as a failed media decode, so a picture that differs from AviUtl is
 visible and named rather than silently approximated.
