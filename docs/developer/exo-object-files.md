@@ -113,20 +113,13 @@ name the pack writes first.
 
 ## What is preserved but not rendered
 
-Everything else — ExEdit script objects (自定义物件, 动画效果, カスタムオブジェクト), shape
-objects, cameras, group controls, audio filters, and any effect without a confirmed
-equivalent — is imported as a **disabled placeholder**: the object keeps its name, its
-script identifier, its script parameter block, its track and check values, and its binary
-data. It appears in the effect stack, and does nothing to the picture.
+Unresolved scripts, unsupported script versions and filters without a confirmed mapping
+become **disabled placeholders**. Their original names, script identifiers, parameters,
+tracks, checkboxes and binary data remain inspectable as read-only rows in the stack.
+They do not affect the picture.
 
-A placeholder is a record rather than a working effect: its job is to keep what the file said
-visible and intact inside the project, so the same material can be carried on later — by saving
-it as a fragment, or by a runtime that learns to run it. Custom objects are no longer
-placeholders when their script is installed: they run (see below).
-
-A placeholder is inspectable: selecting it shows read-only rows for everything the importer
-kept, including the script identifier and each preserved key. The rows are marked unsupported
-rather than editable, because the effect does not run yet.
+Resolved classic custom objects and animation effects instead have editable controls
+(see below). Built-in figures use the mappings above.
 
 When an import leaves placeholders behind, Freya NLE shows a report naming each object or
 filter it preserved. For a script-backed effect the note names the script, because that is the
@@ -158,7 +151,7 @@ context travel with the project.
 At render time the bake produces a `ScriptRenderPlan` per frame and the preview worker
 runs the script in a sandbox — the same contract the motion runtime proved: a fresh Lua
 5.1 VM per call, an instruction budget, `require` restricted to the two module roots,
-and `pcall`/`load`/`math.random` removed so a budget exhaustion cannot be caught and no
+and `pcall`/`loadstring`/`math.random` removed so a budget exhaustion cannot be caught and no
 nondeterminism can enter the render. The draws the script emits are rasterized into a
 scene-sized texture and composited under the object's own transform and effect stack.
 
@@ -167,14 +160,14 @@ What runs today:
 | API | State |
 | --- | --- |
 | `obj.ox…rz`, `zoom`, `aspect`, `alpha`, `cx`/`cy`/`cz` | Read and written; each draw snapshots the state |
-| `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
+| `obj.x/y/z`, `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
 | `--dialog` values (`spacex`, `color1`, …) | Prepended to the body as Lua, the way ExEdit runs them: table literals arrive as tables and `local` declarations (how checkbox defaults are written) reach the body. A block that is not valid Lua falls back to a typed parse of the plain values |
 | `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
-| `obj.load("image", path)` | Resolved against the script's directory and the package's script root; a missing file stamps nothing |
-| `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |
+| `obj.load("image", path)` | Resolved against the script's directory and the package's script root; both path separators work. Preview returns `false` on missing or undecodable input, otherwise sets `obj.w/h` |
+| `obj.load("text", …)`, `obj.setfont`, classic decoration 0–4 | Through the shared text rasterizer; `speed`/`time` clip the string; alignment 0–8 sets the anchor on both axes |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
 | `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the current resource onto the quad; the affine its three corners define is exact for parallelograms and pads edges for general quads. Table/vertex-list forms fail as unsupported |
-| `obj.setoption("blend", …)`, `("drawtarget", …)` | `add`/`sub`/`multiply`/`screen` blend per draw; `tempbuffer` draws land in the virtual buffer |
+| `obj.setoption("blend", …)`, `("drawtarget", …)` | `0…4` (`normal`/`add`/`sub`/`multiply`/`screen`) blend per draw; `tempbuffer` draws land in the virtual buffer |
 | `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
 | `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
@@ -184,7 +177,7 @@ What runs today:
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
 | Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
-| `obj.getpixel`, `obj.getpixeldata`, `obj.putpixeldata`, `obj.pixeloption` | Classic ExEdit reads the **current image** — the loaded resource — not the frame. The layer evaluates twice: the pixel request names the resource, the rasterizer supplies its pixels, and the retry serves them (`getpixel` size and colour/rgb forms, `getpixeldata` as a byte table, `putpixeldata` writes back the changed bytes) |
+| `obj.getpixel`, `obj.getpixeldata`, `obj.putpixeldata`, `obj.pixeloption` | Classic ExEdit reads the **current image** — the loaded resource — not the frame. For a figure or text the layer evaluates twice: the pixel request names the resource, the rasterizer supplies its pixels, and the retry serves them (`getpixel` size and colour/rgb forms, `getpixeldata` returns 1-based RGBA userdata; `putpixeldata(data)` snapshots it for subsequent reads, draws and buffer copies. Native DLL calls and target/size overloads are unsupported) |
 | `obj.getvalue` effect-pair/layer/section forms, the frame buffer, `obj.load("movie")`, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
@@ -196,6 +189,13 @@ Honest gaps, not silent approximations:
   horizontal guess.
 - An ExEdit2 `*2` script imports as a placeholder: it runs against the ExEdit2 API
   surface, which this runtime does not carry.
+
+Preview decodes image files directly. A figure or text read can request one raster retry
+per layer, sharing the same instruction budget. A second distinct raster request fails
+rather than reading stale pixels. `getvalue("time")` is object-relative. Timed trackbar
+queries are unsupported; they never fall back to the current frame. Range-form controls
+use the same keyframes and motion sampling as other imported tracks. Integer checks are
+true when nonzero, including `100`.
 
 A running script's trackbars and checkboxes are ordinary editable parameters: the
 import writes each value flat beside the raw preserved maps, so the object settings
@@ -220,8 +220,8 @@ effect does not apply, which is what a placeholder did — because a script that
 replaces the object's picture rather than moving it, and that path is not carried
 here. The pivot mutations (`cx`/`cy`/`cz`) are not applied either.
 
-Against the CN package, 205 of the 838 animation entries evaluate as mutations with
-neutral parameters; the rest fail on the same named gaps as custom objects.
+Against the CN package, 208 of the 838 animation entries evaluate as mutations with
+neutral parameters. This measures execution, not visual equivalence.
 
 ## Limitations worth knowing
 
