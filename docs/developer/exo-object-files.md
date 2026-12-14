@@ -168,7 +168,7 @@ What runs today:
 | --- | --- |
 | `obj.ox…rz`, `zoom`, `aspect`, `alpha`, `cx`/`cy`/`cz` | Read and written; each draw snapshots the state |
 | `obj.trackN`, `checkN`, `param`, `frame`, `time`, `totalframe`, `screen_w/h`, `layer`, `index`, `num` | Supplied per frame |
-| `--dialog` values (`spacex`, `color1`, …) | Set as globals before the run, stored values over the entry's declared defaults |
+| `--dialog` values (`spacex`, `color1`, …) | Prepended to the body as Lua, the way ExEdit runs them: table literals arrive as tables and `local` declarations (how checkbox defaults are written) reach the body. A block that is not valid Lua falls back to a typed parse of the plain values |
 | `obj.load("figure", …)` | The built-in figures of both packs; `size` is the drawn half-extent |
 | `obj.load("image", path)` | Resolved against the script's directory and the package's script root; a missing file stamps nothing |
 | `obj.load("text", …)`, `obj.setfont`, deco 1–6 | Through the shared text rasterizer; `speed`/`time` clip the string |

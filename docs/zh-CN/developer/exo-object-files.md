@@ -101,7 +101,7 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | --- | --- |
 | `obj.ox…rz`、`zoom`、`aspect`、`alpha`、`cx`/`cy`/`cz` | 可读可写；每次绘制快照当时状态 |
 | `obj.trackN`、`checkN`、`param`、`frame`、`time`、`totalframe`、`screen_w/h`、`layer`、`index`、`num` | 按帧提供 |
-| `--dialog` 值（`spacex`、`color1` 等） | 运行前设为全局变量，物件的存储值优先于条目声明的默认值 |
+| `--dialog` 值（`spacex`、`color1` 等） | 按 ExEdit 的方式作为 Lua 前置到函数体：表字面量以表到达，`local` 声明（勾选框默认值的写法）对函数体可见。非有效 Lua 的块退回对普通值的类型化解析 |
 | `obj.load("figure", …)` | 两种语言包的内建图形；`size` 即绘制半径（半宽） |
 | `obj.load("image", path)` | 相对脚本目录与包脚本根解析；文件缺失时不绘制 |
 | `obj.load("text", …)`、`obj.setfont`、装饰 1–6 | 走共享文本光栅化器；`speed`/`time` 截取已显示字符 |
