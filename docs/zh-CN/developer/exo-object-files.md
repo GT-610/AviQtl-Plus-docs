@@ -111,12 +111,13 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | `obj.effect(...)` 及其他 `setoption` | 记录为数据供特效栈使用；绘制暂不据此行动 |
 | `obj.rand` / `rand` | 按物件、帧、种子确定——ExEdit 文档保证的性质——但序列是本运行时自己的 |
 | `obj.getvalue("x"…"alpha", "zoom")`、轨道条读取 | 物件本帧求值后的标准绘制输出；`zoom` 保持 `obj.getvalue` 的 100 基准单位 |
+| `obj.getvalue(字段, 时间)` | 按该时间采样的键帧变换，在键帧之间线性插值——轨迹脚本的历史读法；未动画的字段读常量 |
 | `obj.setanchor` | 编辑器锚点：存储值已经通过参数注入到达，渲染期无事可做 |
 | `obj.getoption("camera_param")` | 覆盖该层的场景摄像机，以表返回（距离/公告板脚本读取）；无摄像机覆盖时为空表 |
 | `obj.getoption("script_name")`、`("section_num")` | 脚本自身的存储标识；区段数为 1，因为只导入了起止点 |
 | `obj.copybuffer`（obj ↔ tmp/cache）、`obj.load("tempbuffer")` | 缓冲随绘制顺序排布：tempbuffer 绘制落入虚拟缓冲，传输在物件图像与命名缓存之间复制 |
 | 省前缀调用（`load`、`draw`、`setoption`、`effect`、`copybuffer`、`drawpoly`、`mes`、`setfont`、`getoption`、`getvalue`、`setanchor`、`rand`） | ExEdit 同时把这些 API 注册为全局函数，两种写法都可用 |
-| `obj.getvalue`（当前值以外）、像素访问、帧缓冲、`obj.load("movie")`、`obj.drawpoly` 表形式、`obj.getaudio` | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
+| `obj.getvalue` 特效对/图层/区段形式、像素访问、帧缓冲、`obj.load("movie")`、`obj.getaudio` | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
 
 如实列出的差距，而非静默近似：
 

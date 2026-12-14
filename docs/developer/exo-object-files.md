@@ -178,12 +178,13 @@ What runs today:
 | `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
 | `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
+| `obj.getvalue(field, time)` | The keyframed transform sampled at that time, linear between its own keyframes — the trajectory scripts' history read; unanimated fields read their constant |
 | `obj.setanchor` | An editor affordance: the stored values already arrived through the parameter injection, so rendering does nothing |
 | `obj.getoption("camera_param")` | The scene camera covering this layer, as a table (the distance and billboarding scripts read it); empty when no camera targets the layer |
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
 | Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `mes`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
-| `obj.getvalue` (beyond the current values), pixel access, the frame buffer, `obj.load("movie")`, `obj.drawpoly` table forms, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+| `obj.getvalue` effect-pair/layer/section forms, pixel access, the frame buffer, `obj.load("movie")`, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
 
