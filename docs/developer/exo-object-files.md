@@ -146,7 +146,9 @@ A カスタムオブジェクト / 自定义物件 whose script the configured p
 imported as a clip of type `aviutl_script` instead of a placeholder. The clip's own
 effect holds the script's Lua body, its track and check values, the `--param` block,
 and the two module roots ExEdit's own `package.path` searches, so the script and its
-context travel with the project.
+context travel with the project. Each script body must fit in 256 KiB. An import
+can embed up to 16 MiB of source, counting each occurrence. Entries that exceed either
+limit remain disabled placeholders with their original values and a reason in the report.
 
 At render time the bake produces a `ScriptRenderPlan` per frame and the preview worker
 runs the script in a sandbox — the same contract the motion runtime proved: a fresh Lua
@@ -166,18 +168,18 @@ What runs today:
 | `obj.load("image", path)` | Resolved against the script's directory and the package's script root; both path separators work. Preview returns `false` on missing or undecodable input, otherwise sets `obj.w/h` |
 | `obj.load("text", …)`, `obj.setfont`, classic decoration 0–4 | Through the shared text rasterizer; `speed`/`time` clip the string; alignment 0–8 sets the anchor on both axes |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
-| `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the current resource onto the quad; the affine its three corners define is exact for parallelograms and pads edges for general quads. Table/vertex-list forms fail as unsupported |
+| `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the resource onto a parallelogram. Non-affine destination or UV mappings, degenerate UVs and table/vertex-list forms are unsupported |
 | `obj.setoption("blend", …)`, `("drawtarget", …)` | `0…4` (`normal`/`add`/`sub`/`multiply`/`screen`) blend per draw; `tempbuffer` draws land in the virtual buffer |
-| `obj.effect(...)`, other `setoption` calls | Recorded as data for the effect stack; drawing does not act on them yet |
+| `obj.effect()`, other `setoption` calls | The no-argument form continues the object’s stack. Named effects fail as unsupported. Other options are recorded but not applied |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
 | `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
-| `obj.getvalue(field, time)` | The keyframed transform sampled at that time, linear between its own keyframes — the trajectory scripts' history read; unanimated fields read their constant |
+| `obj.getvalue(field, time)` | Samples the active transform at the nearest frame using the same segment interpolation as standard drawing. Unanimated fields read their constant |
 | `obj.setanchor` | An editor affordance: the stored values already arrived through the parameter injection, so rendering does nothing |
 | `obj.getoption("camera_param")` | The scene camera covering this layer, as a table (the distance and billboarding scripts read it); empty when no camera targets the layer |
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
-| `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
+| `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Transfers run in draw order. Copying to `obj` snapshots the source at that point; later writes to the source leave the copy intact |
 | Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
-| `obj.getpixel`, `obj.getpixeldata`, `obj.putpixeldata`, `obj.pixeloption` | Classic ExEdit reads the **current image** — the loaded resource — not the frame. For a figure or text the layer evaluates twice: the pixel request names the resource, the rasterizer supplies its pixels, and the retry serves them (`getpixel` size and colour/rgb forms, `getpixeldata` returns 1-based RGBA userdata; `putpixeldata(data)` snapshots it for subsequent reads, draws and buffer copies. Native DLL calls and target/size overloads are unsupported) |
+| `obj.getpixel`, `obj.getpixeldata`, `obj.putpixeldata`, `obj.pixeloption` | Classic ExEdit reads the **current image** — the loaded resource — not the frame. For figures, text or buffers the rasterizer supplies pixels for one retry. For buffers it replays only the draws and transfers preceding the read (`getpixel` size and colour/rgb forms, `getpixeldata` returns 1-based RGBA userdata; `putpixeldata(data)` snapshots it for subsequent reads, draws and buffer copies. Native DLL calls and target/size overloads are unsupported) |
 | `obj.getvalue` effect-pair/layer/section forms, the frame buffer, `obj.load("movie")`, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
@@ -190,7 +192,12 @@ Honest gaps, not silent approximations:
 - An ExEdit2 `*2` script imports as a placeholder: it runs against the ExEdit2 API
   surface, which this runtime does not carry.
 
-Preview decodes image files directly. A figure or text read can request one raster retry
+The rasterizer rejects canvases larger than 8192 pixels on either axis rather than
+changing the coordinate system. Script buffers share a 512 MiB limit, including temporary
+self-copies. Draws and transfers share immutable payloads; each output can retain up to
+8 MiB of distinct strings and 256 MiB of pixel data.
+
+Preview decodes image files directly. Figure, text and buffer reads share one raster retry
 per layer, sharing the same instruction budget. A second distinct raster request fails
 rather than reading stale pixels. `getvalue("time")` is object-relative. Timed trackbar
 queries are unsupported; they never fall back to the current frame. Range-form controls
@@ -198,9 +205,9 @@ use the same keyframes and motion sampling as other imported tracks. Integer che
 true when nonzero, including `100`.
 
 A running script's trackbars and checkboxes are ordinary editable parameters: the
-import writes each value flat beside the raw preserved maps, so the object settings
-panel edits them, undo works, and keyframing a trackbar animates it — the bake reads
-the evaluated value each frame.
+import starts with declared defaults and applies valid overrides, preserving the raw
+values separately. The editor shows the current sample and both keyframe endpoints even
+when the optional descriptions are omitted. Dialog strings preserve embedded semicolons.
 
 A script that fails at decode surfaces as `clip #N (ExEdit script name): error`, the
 same contract as a failed media decode, so a picture that differs from AviUtl is
@@ -215,13 +222,14 @@ alpha at one — and `obj.getvalue` reading the object's own standard-drawing ou
 What it mutates folds into the layer transform: `ox…rz` add, `zoom` and `alpha`
 multiply. Chained scripts each read the same base and their mutations accumulate.
 
-An animation script that fails or emits draws leaves the transform untouched — the
-effect does not apply, which is what a placeholder did — because a script that draws
-replaces the object's picture rather than moving it, and that path is not carried
-here. The pivot mutations (`cx`/`cy`/`cz`) are not applied either.
+A script that fails, emits draws or produces a non-finite transform leaves the layer
+unchanged. Animation scripts cannot replace the object's picture or change its pivot
+(`cx`/`cy`/`cz`) or aspect ratio.
 
-Against the CN package, 208 of the 838 animation entries evaluate as mutations with
-neutral parameters. This measures execution, not visual equivalence.
+In AviUtl_CN 1.17b, 329 of 1,034 entries completed the first evaluation at frame 0 with
+default controls. Of 838 animation entries, 181 completed without drawing. Of those, 39
+changed the layer transform at frame 0, 15 or 29 of a 30-frame clip. These probes do not
+compare rendered images with AviUtl.
 
 ## Limitations worth knowing
 
