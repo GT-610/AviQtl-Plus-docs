@@ -116,8 +116,9 @@ AviUtl 通过本地化的 `_name` 查找滤镜，所以汉化包写 `标准属�
 | `obj.getoption("camera_param")` | 覆盖该层的场景摄像机，以表返回（距离/公告板脚本读取）；无摄像机覆盖时为空表 |
 | `obj.getoption("script_name")`、`("section_num")` | 脚本自身的存储标识；区段数为 1，因为只导入了起止点 |
 | `obj.copybuffer`（obj ↔ tmp/cache）、`obj.load("tempbuffer")` | 缓冲随绘制顺序排布：tempbuffer 绘制落入虚拟缓冲，传输在物件图像与命名缓存之间复制 |
-| 省前缀调用（`load`、`draw`、`setoption`、`effect`、`copybuffer`、`drawpoly`、`mes`、`setfont`、`getoption`、`getvalue`、`setanchor`、`rand`） | ExEdit 同时把这些 API 注册为全局函数，两种写法都可用 |
-| `obj.getvalue` 特效对/图层/区段形式、像素访问、帧缓冲、`obj.load("movie")`、`obj.getaudio` | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
+| 省前缀调用（`load`、`draw`、`setoption`、`effect`、`copybuffer`、`drawpoly`、`setfont`、`getoption`、`getvalue`、`setanchor`、`rand`） | ExEdit 同时把这些 API 注册为全局函数，两种写法都可用 |
+| `obj.getpixel`、`obj.getpixeldata`、`obj.putpixeldata`、`obj.pixeloption` | 经典 ExEdit 读的是**当前图像**——已加载的资源，不是帧。该层求值两遍：像素请求指名资源，光栅化器提供其像素，重试即可服务（`getpixel` 尺寸与颜色/rgb 形式、`getpixeldata` 返回字节表、`putpixeldata` 写回变更字节） |
+| `obj.getvalue` 特效对/图层/区段形式、帧缓冲、`obj.load("movie")`、`obj.getaudio` | **不支持**：求值失败，该层不渲染，解码错误指名片段与 API |
 
 如实列出的差距，而非静默近似：
 

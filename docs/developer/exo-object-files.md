@@ -183,8 +183,9 @@ What runs today:
 | `obj.getoption("camera_param")` | The scene camera covering this layer, as a table (the distance and billboarding scripts read it); empty when no camera targets the layer |
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
-| Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `mes`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
-| `obj.getvalue` effect-pair/layer/section forms, pixel access, the frame buffer, `obj.load("movie")`, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+| Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
+| `obj.getpixel`, `obj.getpixeldata`, `obj.putpixeldata`, `obj.pixeloption` | Classic ExEdit reads the **current image** — the loaded resource — not the frame. The layer evaluates twice: the pixel request names the resource, the rasterizer supplies its pixels, and the retry serves them (`getpixel` size and colour/rgb forms, `getpixeldata` as a byte table, `putpixeldata` writes back the changed bytes) |
+| `obj.getvalue` effect-pair/layer/section forms, the frame buffer, `obj.load("movie")`, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
 
