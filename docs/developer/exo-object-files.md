@@ -182,7 +182,8 @@ What runs today:
 | `obj.getoption("camera_param")` | The scene camera covering this layer, as a table (the distance and billboarding scripts read it); empty when no camera targets the layer |
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
 | `obj.copybuffer` (obj ↔ tmp/cache), `obj.load("tempbuffer")` | Buffers are sequenced with the draws: temp-buffer draws land there, transfers copy between the object image and named caches |
-| `obj.getvalue` (beyond the current values), pixel access, the frame buffer, `obj.load("movie")`, `obj.drawpoly` table forms | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
+| Bare calls (`load`, `draw`, `setoption`, `effect`, `copybuffer`, `drawpoly`, `mes`, `setfont`, `getoption`, `getvalue`, `setanchor`, `rand`) | ExEdit registers every drawing API as a global too; both spellings work |
+| `obj.getvalue` (beyond the current values), pixel access, the frame buffer, `obj.load("movie")`, `obj.drawpoly` table forms, `obj.getaudio` | **Unsupported**: the evaluation fails, the layer renders nothing, and the decode error names the clip and the API |
 
 Honest gaps, not silent approximations:
 
