@@ -145,9 +145,12 @@ displayed, and they carry nothing a renderer needs.
 A カスタムオブジェクト / 自定义物件 whose script the configured package carries is
 imported as a clip of type `aviutl_script` instead of a placeholder. The clip's own
 effect holds the script's Lua body, its track and check values, the `--param` block,
-and the two module roots ExEdit's own `package.path` searches, so the script and its
-context travel with the project. Each script body must fit in 256 KiB. An import
-can embed up to 16 MiB of source, counting each occurrence. Entries that exceed either
+and the paths to the two module directories ExEdit searches. **Module files are not
+bundled.** At evaluation time `require` reads them from the stored directories. A script
+that needs a module fails if the file is no longer accessible there.
+
+Each script body must fit in 256 KiB. An import can embed up to 16 MiB of source,
+counting each occurrence. Enabled scripts take priority over disabled ones. Entries that exceed either
 limit remain disabled placeholders with their original values and a reason in the report.
 
 At render time the bake produces a `ScriptRenderPlan` per frame and the preview worker
@@ -168,12 +171,12 @@ What runs today:
 | `obj.load("image", path)` | Resolved against the script's directory and the package's script root; both path separators work. Preview returns `false` on missing or undecodable input, otherwise sets `obj.w/h` |
 | `obj.load("text", …)`, `obj.setfont`, classic decoration 0–4 | Through the shared text rasterizer; `speed`/`time` clip the string; alignment 0–8 sets the anchor on both axes |
 | `obj.draw([ox,oy,oz,zoom,alpha,rx,ry,rz])` | Multiple draws per frame, in emission order; an object that loads without drawing gets its end-of-script draw |
-| `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the resource onto a parallelogram. Non-affine destination or UV mappings, degenerate UVs and table/vertex-list forms are unsupported |
+| `obj.drawpoly(x0,y0,z0, …, x3,y3,z3[, u,v,…, alpha])` | Maps the resource onto a parallelogram at Z = 0. Nonzero depth, non-affine destination or UV mappings, degenerate UVs and table/vertex-list forms are unsupported |
 | `obj.setoption("blend", …)`, `("drawtarget", …)` | `0…4` (`normal`/`add`/`sub`/`multiply`/`screen`) blend per draw; `tempbuffer` draws land in the virtual buffer |
 | `obj.effect()`, other `setoption` calls | The no-argument form continues the object’s stack. Named effects fail as unsupported. Other options are recorded but not applied |
 | `obj.rand` / `rand` | Deterministic per object, frame, and seed — ExEdit's documented property — with this runtime's own sequence |
 | `obj.getvalue("x"…"alpha", "zoom")`, trackbar reads | The object's evaluated standard-drawing outputs at this frame; `zoom` keeps `obj.getvalue`'s 100-based unit |
-| `obj.getvalue(field, time)` | Samples the active transform at the nearest frame using the same segment interpolation as standard drawing. Unanimated fields read their constant |
+| `obj.getvalue(field, time)` | Samples the active transform at the nearest frame using standard drawing’s interpolation and expressions. Out-of-range times clamp to the endpoints. Constant fields keep their value |
 | `obj.setanchor` | An editor affordance: the stored values already arrived through the parameter injection, so rendering does nothing |
 | `obj.getoption("camera_param")` | The scene camera covering this layer, as a table (the distance and billboarding scripts read it); empty when no camera targets the layer |
 | `obj.getoption("script_name")`, `("section_num")` | The script's own stored identifier; sections are 1, since only endpoints were imported |
@@ -194,7 +197,8 @@ Honest gaps, not silent approximations:
 
 The rasterizer rejects canvases larger than 8192 pixels on either axis rather than
 changing the coordinate system. Script buffers share a 512 MiB limit, including temporary
-self-copies. Draws and transfers share immutable payloads; each output can retain up to
+self-copies. Each raster pass also limits cumulative buffer snapshots to 512 MiB, even
+when an earlier copy has been released. Draws and transfers share immutable payloads; each output can retain up to
 8 MiB of distinct strings and 256 MiB of pixel data.
 
 Preview decodes image files directly. Figure, text and buffer reads share one raster retry
@@ -207,7 +211,8 @@ true when nonzero, including `100`.
 A running script's trackbars and checkboxes are ordinary editable parameters: the
 import starts with declared defaults and applies valid overrides, preserving the raw
 values separately. The editor shows the current sample and both keyframe endpoints even
-when the optional descriptions are omitted. Dialog strings preserve embedded semicolons.
+when the optional descriptions are omitted. Legacy projects populate missing editable controls from valid raw values without
+replacing existing edits. Dialog fields preserve literal table defaults and embedded semicolons.
 
 A script that fails at decode surfaces as `clip #N (ExEdit script name): error`, the
 same contract as a failed media decode, so a picture that differs from AviUtl is
@@ -222,12 +227,13 @@ alpha at one — and `obj.getvalue` reading the object's own standard-drawing ou
 What it mutates folds into the layer transform: `ox…rz` add, `zoom` and `alpha`
 multiply. Chained scripts each read the same base and their mutations accumulate.
 
+Hidden preview layers do not spend the shared animation instruction budget.
 A script that fails, emits draws or produces a non-finite transform leaves the layer
 unchanged. Animation scripts cannot replace the object's picture or change its pivot
 (`cx`/`cy`/`cz`) or aspect ratio.
 
-In AviUtl_CN 1.17b, 329 of 1,034 entries completed the first evaluation at frame 0 with
-default controls. Of 838 animation entries, 181 completed without drawing. Of those, 39
+In AviUtl_CN 1.17b, 359 of 1,034 entries completed the first evaluation at frame 0 with
+default controls. Of 838 animation entries, 190 completed without drawing. Of those, 40
 changed the layer transform at frame 0, 15 or 29 of a 30-frame clip. These probes do not
 compare rendered images with AviUtl.
 
