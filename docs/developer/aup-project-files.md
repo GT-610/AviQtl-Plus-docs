@@ -17,6 +17,8 @@ Freya NLE **reads** that container and opens it as a project:
 - **File → Open AviUtl Project File...** reads every scene the file carries and builds a
   new project from them. The project has no file name yet, so the first save offers
   Save As, and media paths resolve against the directory the `.aup` file came from.
+- Dropping a `.aup` file on the timeline opens it the same way: a project is
+  project-level, so it replaces the editing context instead of adding objects to it.
 
 ## What the container holds
 
@@ -49,6 +51,12 @@ scene record can leave them at zero.
 
 Frame, layer and scene numbers are 0-based in the file and 1-based in the object model,
 so the conversion adds one — the same rule the object-file reader follows.
+
+The scene that was being edited when the project was saved is the one the window selects
+after opening, which is what AviUtl does. ExEdit keeps one BPM grid for the whole
+project — tempo, base frame and beats per measure — and it becomes each imported scene's
+BPM grid, converted to beats per minute and an offset in seconds. ExEdit's XY and camera
+grids have no Freya NLE counterpart and are not imported.
 
 Layer names, and the hide and lock flags, are scene data too, so they come along: a named
 layer keeps its name in the new scene, and a hidden or locked layer arrives in that state.

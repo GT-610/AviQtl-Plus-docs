@@ -76,7 +76,7 @@ script the configured package carries), and what it had to keep as a disabled
 placeholder.
 
 An AviUtl project (`.aup`) can be opened directly: **File → Open AviUtl Project File…**
-builds a new project with every scene the file contains. The same object translation
+(or dropping it on the timeline) builds a new project with every scene the file contains. The same object translation
 runs on each scene, so built-in objects and effects arrive with their parameters and
 script-backed objects run when the configured package carries their script. See
 [AviUtl project files](../../developer/aup-project-files) for what is kept and what is
