@@ -134,8 +134,9 @@ AUP_REFERENCE=/path/to/AupDotNet/testdata/Exedit \
 ```
 
 The check compares every object record (flags, frames, chain group, group, layer, scene,
-effect count) and every converted scene entry by entry, ignoring only the media payload,
-which the two implementations keep in different keys. It is what caught that ExEdit's
+effect count), the scene, layer and motion-script tables, and every converted scene entry
+by entry, ignoring only the media payload, which the two implementations keep in different
+keys. It is what caught that ExEdit's
 "checkbox" slots include dialog buttons with no value, that colours are stored as
 RGB bytes, that a script effect's first four bytes are two identifiers rather than one,
 and that a chained section takes its enabled state from the first section.
