@@ -121,6 +121,25 @@ importer, and fails if a scene or object disappears on the way. The event log pr
 scene and object counts, so a regression in the binary offsets shows up as a changed
 count rather than a wrong picture.
 
+### Cross-checking against another reader
+
+AupDotNet is an MIT-licensed .NET library that reads and writes the same projects. Its
+repository ships the projects it validates itself with, plus the expected object tables
+and the object file it exports per scene. Pointing this test at that data checks this
+reader against a second implementation rather than against its own fixtures:
+
+```sh
+AUP_REFERENCE=/path/to/AupDotNet/testdata/Exedit \
+    cargo test -p freya-nle-app --test aup_reference -- --ignored --nocapture
+```
+
+The check compares every object record (flags, frames, chain group, group, layer, scene,
+effect count) and every converted scene entry by entry, ignoring only the media payload,
+which the two implementations keep in different keys. It is what caught that ExEdit's
+"checkbox" slots include dialog buttons with no value, that colours are stored as
+RGB bytes, that a script effect's first four bytes are two identifiers rather than one,
+and that a chained section takes its enabled state from the first section.
+
 ## Adding a translation
 
 Effect slot names live only in ExEdit, so `freya-nle-core/src/exo/aup_effects.rs` mirrors ExEdit's
