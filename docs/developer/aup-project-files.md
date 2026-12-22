@@ -30,6 +30,15 @@ Freya NLE **reads** that container and opens it as a project:
 The blocks are compressed with AviUtl's own run-length scheme, so the reader
 decompresses every block it needs and never trusts the sizes it reads.
 
+That layout was not inferred from the file alone. AviUtl's own loader and writer in the
+Ghidra project for this code base (`aviutl.exe`, `FUN_00423560` and `FUN_00424160`) read
+and write exactly the header, the `0x4c09e8`-byte edit handle with its `0x20c`-byte
+uncompressed prefix, the per-frame tables, the 96 filter-configuration slots, the 256
+pasted images, and the repeated footer; `FUN_00431c20` reads a filter block as an
+18-byte `FilterProject 0.1` header, a 4-byte name length and name, a 4-byte data length,
+and the compressed data. The reader here follows the same order, and the sample check
+below proves a real file reaches the end of it.
+
 ## Scenes
 
 ExEdit keeps several scenes in one project, and the import keeps them: each scene
