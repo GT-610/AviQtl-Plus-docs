@@ -41,6 +41,11 @@ scene record can leave them at zero.
 Frame, layer and scene numbers are 0-based in the file and 1-based in the object model,
 so the conversion adds one — the same rule the object-file reader follows.
 
+Layer names, and the hide and lock flags, are scene data too, so they come along: a named
+layer keeps its name in the new scene, and a hidden or locked layer arrives in that state.
+A project whose ExEdit build predates the scene table still has objects; it opens as one
+scene built from the project settings.
+
 ## Objects and effects
 
 The conversion produces the same in-memory object file the `.exo` importer consumes, so
