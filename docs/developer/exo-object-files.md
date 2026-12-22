@@ -24,6 +24,10 @@ whatever Freya NLE can express and ExEdit cannot, so Freya NLE does not write on
   rate, audio rate, and length come from the file, then imports its objects into the first
   scene, which is what AviUtl's "new project from object file" does.
 
+To open a whole AviUtl project instead of a selection, see
+[AviUtl project files](./aup-project-files): a `.aup` file is a binary container of
+scenes, and the import converts each scene through this same object translation.
+
 These commands work on the object file and the configured AviUtl package: a custom
 object whose script the package carries is imported as a running ExEdit script, and an
 animation effect whose script resolves runs as a transform mutation (see
