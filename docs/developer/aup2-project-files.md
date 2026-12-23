@@ -64,10 +64,11 @@ unmapped filter is visible in the stack instead of silently dropped.
 - **Filter effects.** AviUtl2's filter item names and units differ from ExEdit's. The
   `aviutl2-api` effect profiles cover twenty video effects with verified names and units and
   are the evidence base for adding them; nothing is guessed in the meantime.
-- **Animation beyond a value's start.** AviUtl2 stores the motion by name (`直線移動`,
-  `補間移動`, …) rather than ExEdit's numeric identifier, so an animated value imports at
-  its first frame and the raw form is kept on the effect. Turning the named motions into
-  keyframes is the next step.
+- **Some motions.** A value animated with `直線移動`, `補間移動`, `加減速移動` or
+  `瞬間移動` becomes a two-keyframe segment with the matching interpolation. Other motions
+  — `曲線移動` (bezier timing), `反復移動`, `ランダム移動`, `回転` — import at their first
+  frame with the raw value kept on the effect, because their timing cannot be reproduced
+  from the item alone.
 - **Scene association.** The reference parser assigns every object to the first scene and
   leaves the association TODO; the format does not put a scene number on an object section.
   This import does the same: every object lands in the first scene and additional scenes
