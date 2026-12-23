@@ -58,6 +58,9 @@ directory. What is translated:
   the first scene. An object's `frame` may carry section boundaries between its first and
   last frames (`start,section…,end`); the clip spans the whole range and keeps the
   boundaries as `aup2.frameSections`.
+- A filter object — an object whose first effect is a mapped filter, with or without the
+  `フィルタオブジェクト` wrapper — becomes a frame-buffer clip: the buffer captures the
+  composition below and the filters run over it, which is what a filter object does.
 - `グループ制御` and `カメラ制御` filter objects become GroupControl and camera_control
   clips: position, target, rotations, tilt, field of view and 対象レイヤー数 map to the
   catalogue parameters. A layer count of `0` means "every layer below" in AviUtl2 and
@@ -75,7 +78,7 @@ unmapped filter is visible in the stack instead of silently dropped.
 
 - **Most filter effects.** Filters whose items mean the same thing map onto the catalogue:
   色調補正, 単色化, ぼかし, モザイク, クリッピング, 縁取り, ドロップシャドウ, 方向ブラー,
-  and フェード (whose second-based durations become frames). Filters whose parameter model
+  斜めクリッピング, and フェード (whose second-based durations become frames). Filters whose parameter model
   differs — クロマキー, ルミナンスキー, 発光, グロー, ワイプ and the rest — stay disabled
   placeholders. The `aviutl2-api` effect profiles are the evidence base for widening the
   table; nothing is guessed in the meantime.
