@@ -63,9 +63,11 @@ directory. What is translated:
   names the project stores, and its body uses the API both formats share (`obj.ox`, `rand`,
   `obj.totaltime`, …). On a media object it attaches to that clip; as a filter object it
   attaches to a frame-buffer clip and animates the composition below. In the shipped
-  AviUtl2 2.0 package 21 of the 29 built-in animation entries evaluate in this sandbox;
-  the others need `--value`/dialog items or the object's pixels, which the import does not
-  supply, and fail with a named error instead of drawing something wrong.
+  AviUtl2 2.0 package 22 of the 29 built-in animation entries evaluate with their default items;
+  items declared with `--value`/`--select` arrive through the dialog block, and entries
+  that read pixels use the raster retry the renderer already supplies. The remaining ones
+  need a pixel shader or a filter this runtime does not carry, and fail with a named error
+  instead of drawing something wrong.
 - A filter object — an object whose first effect is a mapped filter, with or without the
   `フィルタオブジェクト` wrapper — becomes a frame-buffer clip: the buffer captures the
   composition below and the filters run over it, which is what a filter object does.
