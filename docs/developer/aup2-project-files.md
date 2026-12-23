@@ -61,9 +61,12 @@ unmapped filter is visible in the stack instead of silently dropped.
 
 ## What is not imported yet
 
-- **Filter effects.** AviUtl2's filter item names and units differ from ExEdit's. The
-  `aviutl2-api` effect profiles cover twenty video effects with verified names and units and
-  are the evidence base for adding them; nothing is guessed in the meantime.
+- **Most filter effects.** Filters whose items mean the same thing map onto the catalogue:
+  色調補正, 単色化, ぼかし, モザイク, クリッピング, 縁取り, ドロップシャドウ, 方向ブラー,
+  and フェード (whose second-based durations become frames). Filters whose parameter model
+  differs — クロマキー, ルミナンスキー, 発光, グロー, ワイプ and the rest — stay disabled
+  placeholders. The `aviutl2-api` effect profiles are the evidence base for widening the
+  table; nothing is guessed in the meantime.
 - **Some motions.** A value animated with `直線移動`, `補間移動`, `加減速移動` or
   `瞬間移動` becomes a two-keyframe segment with the matching interpolation. Other motions
   — `曲線移動` (bezier timing), `反復移動`, `ランダム移動`, `回転` — import at their first
