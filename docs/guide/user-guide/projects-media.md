@@ -77,12 +77,16 @@ placeholder.
 
 An AviUtl project (`.aup`) can be opened directly: **File → Open AviUtl Project File…**
 (or dropping it on the timeline) builds a new project with every scene the file contains.
-An AviUtl2 project (`.aup2`) opens the same way through **File → Open AviUtl2 Project File…**;
-its text, figure, image, video and audio objects and the standard drawing transform are
-translated, and other filters are kept as disabled placeholders. The same object translation
-runs on each scene, so built-in objects and effects arrive with their parameters and
-script-backed objects run when the configured package carries their script. See
-[AviUtl project files](../../developer/aup-project-files) for what is kept and what is
+The same object translation runs on each scene, so built-in objects and effects arrive with
+their parameters and script-backed objects run when the configured package carries their
+script. See [AviUtl project files](../../developer/aup-project-files) for what is kept and
+what is not.
+
+An AviUtl2 project (`.aup2`) opens the same way through **File → Open AviUtl2 Project
+File…**. Its text, figure, image, video and audio objects and the standard drawing
+transform are translated, other filters stay disabled placeholders, and animation entries
+from the configured package's `script.anm2` run through the script sandbox. See
+[AviUtl2 project files](../../developer/aup2-project-files) for what is kept and what is
 not.
 
 ## Save habits
