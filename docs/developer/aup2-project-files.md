@@ -55,7 +55,13 @@ directory. What is translated:
 - 標準描画 as the transform: position, centre, X/Y/Z rotation, scale, opacity from
   AviUtl2's transparency, and the blend mode when the transform declares it.
 - The scene's frame size, rate, audio rate and tempo grid; the project settings come from
-  the first scene.
+  the first scene. An object's `frame` may carry section boundaries between its first and
+  last frames (`start,section…,end`); the clip spans the whole range and keeps the
+  boundaries as `aup2.frameSections`.
+- `グループ制御` and `カメラ制御` filter objects become GroupControl and camera_control
+  clips: position, target, rotations, tilt, field of view and 対象レイヤー数 map to the
+  catalogue parameters. A layer count of `0` means "every layer below" in AviUtl2 and
+  becomes the timeline's maximum. Depth of field has no counterpart and is reported.
 - `clipping.upper` becomes the clip's clip-by-upper flag (AviUtl2's 上のオブジェクトで
   クリッピング). The other object-level routing keys — `camera`, `clipping`, `group.control`,
   `focus`, `label` — have no field here and are kept verbatim as `aup2.<key>`. AviUtl2 reads
