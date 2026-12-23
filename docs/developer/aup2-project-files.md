@@ -55,6 +55,10 @@ directory. What is translated:
   AviUtl2's transparency, and the blend mode when the transform declares it.
 - The scene's frame size, rate, audio rate and tempo grid; the project settings come from
   the first scene.
+- Object-level routing the clip has no field for — `camera`, `clipping`, `clipping.upper`,
+  `group.control`, `focus`, `label` — is kept verbatim on the clip as `aup2.<key>`. AviUtl2
+  writes these keys; their exact semantics in this project's model have not been established,
+  so they are preserved rather than guessed at.
 
 Everything else stays a **disabled placeholder** with its name and raw items, so an
 unmapped filter is visible in the stack instead of silently dropped.
