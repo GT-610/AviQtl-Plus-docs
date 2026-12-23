@@ -41,7 +41,7 @@ and wgpu rendering.
 - [AviUtl object files](./exo-object-files): what `.exo` import translates,
   preserves, and deliberately leaves alone.
 - [AviUtl project files](./aup-project-files): opening a `.aup` project, scene by scene.
-- [AviUtl2 project files](./aup2-project-files): the `.aup2` text format, read but not yet imported.
+- [AviUtl2 project files](./aup2-project-files): opening a `.aup2` project, object by object.
 - [Release checklist](./release-checklist): requirements for a valid release.
 
 User workflows remain in the [user guide](/guide/start-here/) so API and architecture

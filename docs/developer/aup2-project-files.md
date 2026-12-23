@@ -42,20 +42,36 @@ frame range does not parse, when two effects share an id, or when an effect name
 object that does not exist. A section whose dotted name is not two numbers is kept as
 unknown data rather than mistaken for an effect.
 
+## What is imported
+
+The reader is the first half; `freya-nle-app/src/aup2_import.rs` turns it into clips.
+**File → Open AviUtl2 Project File...** (or dropping the file on the timeline) builds a
+project, selects the scene AviUtl2 was showing, and resolves media paths against the file's
+directory. What is translated:
+
+- Text, figure, image, video and audio input objects, with their path, text, font, colour,
+  size, aspect, stroke and volume/pan items.
+- 標準描画 as the transform: position, centre, X/Y/Z rotation, scale, opacity from
+  AviUtl2's transparency, and the blend mode when the transform declares it.
+- The scene's frame size, rate, audio rate and tempo grid; the project settings come from
+  the first scene.
+
+Everything else stays a **disabled placeholder** with its name and raw items, so an
+unmapped filter is visible in the stack instead of silently dropped.
+
 ## What is not imported yet
 
-The reader is the first half of opening an `.aup2` file; it is not wired to the UI.
-Turning it into clips needs, at minimum:
-
-- A mapping from AviUtl2's effect and item names to this project's catalogue. The
-  `aviutl2-api` effect profiles cover twenty video effects with verified item names and
-  units; input effects (text, figure, image, video, audio) and 標準描画 are not covered
-  there and need a real project or the native item catalogue.
-- Animated values as keyframes. AviUtl2 stores the motion by name (`直線移動`,
-  `補間移動`, …), not by ExEdit's numeric identifier.
-- A decision about scenes. The reference parser assigns every object to the first scene
-  and leaves the association TODO; the format itself does not put a scene number on an
-  object section.
+- **Filter effects.** AviUtl2's filter item names and units differ from ExEdit's. The
+  `aviutl2-api` effect profiles cover twenty video effects with verified names and units and
+  are the evidence base for adding them; nothing is guessed in the meantime.
+- **Animation beyond a value's start.** AviUtl2 stores the motion by name (`直線移動`,
+  `補間移動`, …) rather than ExEdit's numeric identifier, so an animated value imports at
+  its first frame and the raw form is kept on the effect. Turning the named motions into
+  keyframes is the next step.
+- **Scene association.** The reference parser assigns every object to the first scene and
+  leaves the association TODO; the format does not put a scene number on an object section.
+  This import does the same: every object lands in the first scene and additional scenes
+  arrive empty.
 
 Anything beyond that is a guess, and a guessed unit or item name produces the kind of
 wrong picture the rest of this compatibility work is careful to avoid.
@@ -70,6 +86,6 @@ AUP2_SAMPLES=/path/to/aviutl2-api/tests/fixtures \
     cargo test -p freya-nle-app --test aup2_samples -- --ignored --nocapture
 ```
 
-It parses every `.aup2` below the directory and fails if a project, object or effect
-disappears. The event log prints the counts, so a layout change shows up as a number
-rather than a wrong picture.
+It parses and plans every `.aup2` below the directory, checks the result is a document the
+project reader accepts, and fails if a project, object, effect or clip disappears. The event
+log prints the counts, so a layout change shows up as a number rather than a wrong picture.
