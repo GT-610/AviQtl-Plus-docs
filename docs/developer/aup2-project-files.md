@@ -29,12 +29,12 @@ describes the object and effect model but not this file layout.
 - Every scene's frame size, rate, audio rate and tempo grid.
 - Every object's layer, frame range and selection state, in id order.
 - Every effect with its `effect.name`, disabled marker and all items, in effect order.
-- Sections and items the model does not know, kept verbatim so a future importer does
-  not lose plugin data.
+- Sections and items the model does not know, kept verbatim so importing a project never
+  loses plugin data.
 
 Values keep their file form on purpose. A static value is a decimal, an animated value is
 `start,end,motion,parameter`, a colour is six hex digits that must not be read as a
-number, and text uses the documented `\n` and `\\` escapes. `Aup2Effect::number` reads the
+number, and text uses the documented `\n` and `\\` escapes. `parse_aup2_number` reads the
 leading number of either value form, and `Aup2Effect::text` resolves the escapes.
 
 The reader rejects input instead of guessing when a line is malformed, when a number or
@@ -84,9 +84,9 @@ directory. What is translated:
 Everything else stays a **disabled placeholder** with its name and raw items, so an
 unmapped filter is visible in the stack instead of silently dropped.
 
-## What is not imported yet
+## What is not imported
 
-- **Most filter effects.** Filters whose items mean the same thing map onto the catalogue:
+- **Filter effects outside this table.** Filters whose items mean the same thing map onto the catalogue:
   色調補正, 単色化, ぼかし, モザイク, クリッピング, 縁取り, ドロップシャドウ, 方向ブラー,
   斜めクリッピング, and フェード (whose second-based durations become frames). Filters whose parameter model
   differs — クロマキー, ルミナンスキー, 発光, グロー, ワイプ and the rest — stay disabled
@@ -116,5 +116,7 @@ AUP2_SAMPLES=/path/to/aviutl2-api/tests/fixtures \
 ```
 
 It parses and plans every `.aup2` below the directory, checks the result is a document the
-project reader accepts, and fails if a project, object, effect or clip disappears. The event
+project reader and render planner accept, and fails if a project, object, effect or clip
+disappears. With `AUP2_SCRIPT_ROOT` pointing at an AviUtl2 installation, the check also
+resolves the package's `script.anm2` entries. The event
 log prints the counts, so a layout change shows up as a number rather than a wrong picture.
