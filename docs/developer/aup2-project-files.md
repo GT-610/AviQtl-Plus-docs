@@ -58,6 +58,14 @@ directory. What is translated:
   the first scene. An object's `frame` may carry section boundaries between its first and
   last frames (`start,section…,end`); the clip spans the whole range and keeps the
   boundaries as `aup2.frameSections`.
+- An animation entry the configured AviUtl2 package ships (`script.anm2`) runs through the
+  same sandbox as an ExEdit script: the entry's trackbar and checkbox labels are the item
+  names the project stores, and its body uses the API both formats share (`obj.ox`, `rand`,
+  `obj.totaltime`, …). On a media object it attaches to that clip; as a filter object it
+  attaches to a frame-buffer clip and animates the composition below. In the shipped
+  AviUtl2 2.0 package 19 of the 29 built-in animation entries evaluate in this sandbox;
+  the others need `--value`/dialog items or the object's pixels, which the import does not
+  supply, and fail with a named error instead of drawing something wrong.
 - A filter object — an object whose first effect is a mapped filter, with or without the
   `フィルタオブジェクト` wrapper — becomes a frame-buffer clip: the buffer captures the
   composition below and the filters run over it, which is what a filter object does.
