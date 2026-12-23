@@ -97,6 +97,9 @@ import report counts them and names the script when there is one.
 - **Effects from AviUtl plugins.** Loading a project never loads an AviUtl plugin; an
   effect that came from a native plugin keeps its name and payload as a placeholder, just
   as it would from an object file.
+- **Group and camera control objects.** ExEdit's グループ制御 and カメラ制御 affect a
+  layer range whose direction is not reconciled with this project's control objects, so
+  they stay disabled placeholders instead of moving the wrong layers.
 
 ## Text and paths
 
