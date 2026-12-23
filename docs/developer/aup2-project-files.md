@@ -50,7 +50,8 @@ project, selects the scene AviUtl2 was showing, and resolves media paths against
 directory. What is translated:
 
 - Text, figure, image, video and audio input objects, with their path, text, font, colour,
-  size, aspect, stroke and volume/pan items.
+  size, aspect, stroke and volume/pan items. A combined `映像再生` media object becomes a
+  video object; its audio stream is not imported and the report says so.
 - 標準描画 as the transform: position, centre, X/Y/Z rotation, scale, opacity from
   AviUtl2's transparency, and the blend mode when the transform declares it.
 - The scene's frame size, rate, audio rate and tempo grid; the project settings come from
