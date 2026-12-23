@@ -63,7 +63,7 @@ directory. What is translated:
   names the project stores, and its body uses the API both formats share (`obj.ox`, `rand`,
   `obj.totaltime`, …). On a media object it attaches to that clip; as a filter object it
   attaches to a frame-buffer clip and animates the composition below. In the shipped
-  AviUtl2 2.0 package 19 of the 29 built-in animation entries evaluate in this sandbox;
+  AviUtl2 2.0 package 21 of the 29 built-in animation entries evaluate in this sandbox;
   the others need `--value`/dialog items or the object's pixels, which the import does not
   supply, and fail with a named error instead of drawing something wrong.
 - A filter object — an object whose first effect is a mapped filter, with or without the
