@@ -58,6 +58,9 @@ directory. What is translated:
   the first scene. An object's `frame` may carry section boundaries between its first and
   last frames (`start,section…,end`); the clip spans the whole range and keeps the
   boundaries as `aup2.frameSections`.
+- Filter effects whose items mean the same thing map onto the catalogue: 色調補正, 単色化,
+  ぼかし, モザイク, クリッピング, 縁取り, ドロップシャドウ, 方向ブラー, 斜めクリッピング,
+  and フェード (whose second-based durations become frames).
 - An animation entry the configured AviUtl2 package ships (`script.anm2`) runs through the
   same sandbox as an ExEdit script: the entry's trackbar and checkbox labels are the item
   names the project stores, and its body uses the API both formats share (`obj.ox`, `rand`,
@@ -86,12 +89,9 @@ unmapped filter is visible in the stack instead of silently dropped.
 
 ## What is not imported
 
-- **Filter effects outside this table.** Filters whose items mean the same thing map onto the catalogue:
-  色調補正, 単色化, ぼかし, モザイク, クリッピング, 縁取り, ドロップシャドウ, 方向ブラー,
-  斜めクリッピング, and フェード (whose second-based durations become frames). Filters whose parameter model
-  differs — クロマキー, ルミナンスキー, 発光, グロー, ワイプ and the rest — stay disabled
-  placeholders. The `aviutl2-api` effect profiles are the evidence base for widening the
-  table; nothing is guessed in the meantime.
+- **Filters whose parameter model differs.** クロマキー, ルミナンスキー, 発光, グロー,
+  ワイプ and the rest stay disabled placeholders. The `aviutl2-api` effect profiles are the
+  evidence base for widening the table; nothing is guessed in the meantime.
 - **Some motions.** A value animated with `直線移動`, `補間移動`, `加減速移動` or
   `瞬間移動` becomes a two-keyframe segment with the matching interpolation. Other motions
   — `曲線移動` (bezier timing), `反復移動`, `ランダム移動`, `回転` — import at their first
