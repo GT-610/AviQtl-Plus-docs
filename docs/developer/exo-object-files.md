@@ -134,10 +134,13 @@ The importer never guesses. A filter whose parameter meanings are unconfirmed wo
 otherwise silently change the picture, and a wrong render is much harder to notice than a
 disabled entry in the stack.
 
-Each object also carries routing flags: `group` binds it to a group control, `clipping` clips
-it to the object above, `audio` marks it as an audio object, and `chain` and `camera` change
-what it applies to. Freya NLE has no field for them, so they are stored on the clip in its
-extra fields rather than being dropped.
+Each object also carries routing flags: `group` binds it to a group control, `clipping` is
+ExEdit's 上のオブジェクトでクリッピング and becomes the clip's clip-by-upper-object field,
+`audio` marks it as an audio object, and `chain` and `camera` change what it applies to. The
+remaining flags are stored on the clip in its extra fields rather than being dropped. The
+object file's `overlay` field is not clipping: ExEdit's writer emits `overlay=1` for every
+media or media-filter object whether or not it is clipped, and writes a separate
+`clipping=1` when clipping is on.
 
 ExEdit also appends bookkeeping filters of its own — 上层物件缓存 (an upper-object buffer) and
 the frame-buffer capture. They carry no artist intent and AviUtl never shows them as editable
