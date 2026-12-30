@@ -66,11 +66,16 @@ the host's copy decides the runtime floor: a distribution's FFmpeg decides which
 glibc the binary needs, and a Homebrew bottle decides which macOS it needs.
 `scripts/build-ffmpeg.sh` builds that pinned version:
 
+Choose one native Linux target per host and export only the matching prefix:
+
 ```bash
+# x86_64 Linux (alternative)
 scripts/build-ffmpeg.sh --target x86_64-unknown-linux-gnu
 export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/x86_64-unknown-linux-gnu"
+```
 
-# The arm64 AppImage links this prefix instead
+```bash
+# arm64 Linux / arm64 AppImage (alternative)
 scripts/build-ffmpeg.sh --target aarch64-unknown-linux-gnu
 export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/aarch64-unknown-linux-gnu"
 ```

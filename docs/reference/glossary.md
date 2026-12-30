@@ -41,7 +41,8 @@ This page is not finished yet.
 
 **Project**
 : An `.freya` file containing editing decisions and references to source media.
-  Legacy `.aviqtl` projects remain readable and are saved as `.freya` next time.
+  Legacy `.aviqtl` projects remain readable; **Save** keeps the opened `.aviqtl`
+  path, and **Save As** creates a `.freya` file.
 
 **Scene**
 : A project editing context with its own timeline content and settings.

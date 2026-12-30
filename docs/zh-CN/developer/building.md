@@ -62,11 +62,16 @@ Studio 安装，并拒绝旧工具集。构建还需要 vcpkg。当前参数请�
 
 发布包链接固定版本的 FFmpeg，而不是主机上的任意版本：主机副本决定运行时系统下限，发行版的 FFmpeg 决定所需的 glibc，Homebrew 的 bottle 决定所需的 macOS 版本。`scripts/build-ffmpeg.sh` 构建这个固定版本：
 
+以下两个目标在同一平台上二选一，并且只导出与所选目标匹配的前缀。Linux 版脚本只允许原生目标构建。
+
 ```bash
+# x86_64 Linux（二选一）
 scripts/build-ffmpeg.sh --target x86_64-unknown-linux-gnu
 export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/x86_64-unknown-linux-gnu"
+```
 
-# arm64 AppImage 链接这一份前缀
+```bash
+# arm64 Linux / arm64 AppImage（二选一）
 scripts/build-ffmpeg.sh --target aarch64-unknown-linux-gnu
 export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/aarch64-unknown-linux-gnu"
 ```

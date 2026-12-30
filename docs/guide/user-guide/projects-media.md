@@ -23,7 +23,7 @@ An `.freya` project stores editing decisions and references source media by
 path. It does not automatically embed every source file. Keep media in a stable
 project folder and avoid renaming or moving it during an edit.
 
-Legacy `.aviqtl` projects still open; the next save writes `.freya`.
+Legacy `.aviqtl` projects still open. Normal **Save** keeps writing to the opened `.aviqtl` path; use **Save As** when you want to create a `.freya` file.
 
 ```text
 my-video/
