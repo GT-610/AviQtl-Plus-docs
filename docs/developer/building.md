@@ -86,7 +86,10 @@ It needs `nasm` for the
 assembly kernels and fails without it rather than silently building a much
 slower encoder. `BUILD.py` runs it automatically for the macOS and AppImage
 targets when `brew` or the container is available; setting `FFMPEG_DIR`
-yourself makes `cargo` use your build instead.
+yourself makes `cargo` use your build instead. The default AppImage build is
+the exception: it builds the pinned FFmpeg in its container and replaces a
+manually supplied `FFMPEG_DIR` with that container prefix before compiling, so
+your host-built FFmpeg libraries are not used.
 
 MSVC builds require Visual Studio 2022 (17.x) or newer. Visual Studio 2019
 and earlier are not supported. `BUILD.py` selects a supported Visual Studio
@@ -112,7 +115,9 @@ a rebuild links against.
    - `python3 BUILD.py --appimage` for the portable build
    - `python3 BUILD.py --arch` for the Arch-compatible archive
 3. **Run**
-   - `./build/freya-nle`
+   - Run the generated AppImage in `dist/`, for example
+     `./dist/Freya-NLE-<version>-linux-x86_64.AppImage` (`linux-arm64` for
+     arm64 builds); its wrapper sets the bundled library path at startup.
 
 The AppImage target builds on a pinned Ubuntu 22.04 image so the binary asks for
 the oldest glibc the toolchain supports; the Arch target builds on the pinned

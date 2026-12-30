@@ -76,7 +76,7 @@ scripts/build-ffmpeg.sh --target aarch64-unknown-linux-gnu
 export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/aarch64-unknown-linux-gnu"
 ```
 
-`--target` 接受 `x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`aarch64-apple-darwin` 和 `x86_64-apple-darwin`。它需要 `nasm` 来汇编内核，缺少时会直接失败，而不是悄悄构建一个更慢的编码器。`BUILD.py` 在 macOS 和 AppImage 目标上会自动运行该脚本；手动设置 `FFMPEG_DIR` 时 Cargo 使用你提供的版本。
+`--target` 接受 `x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`aarch64-apple-darwin` 和 `x86_64-apple-darwin`。它需要 `nasm` 来汇编内核，缺少时会直接失败，而不是悄悄构建一个更慢的编码器。`BUILD.py` 在 macOS 和 AppImage 目标上会自动运行该脚本；手动设置 `FFMPEG_DIR` 时 Cargo 使用你提供的版本。默认的 AppImage 构建例外：它会在容器内构建固定版本的 FFmpeg，并在编译前用该容器前缀覆盖手动设置的 `FFMPEG_DIR`，因此不会使用你提供的 FFmpeg 库。
 
 ### Linux
 
@@ -90,7 +90,7 @@ export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/aarch64-unknown-linux-gnu"
    - 推荐的可移植构建：`python3 BUILD.py --appimage`
    - Arch 兼容归档：`python3 BUILD.py --arch`
 3. **运行**
-   - `./build/freya-nle`
+   - 运行 `dist/` 下生成的 AppImage，例如 `./dist/Freya-NLE-<version>-linux-x86_64.AppImage`（arm64 构建对应 `linux-arm64`）；它会在启动时设置捆绑库的路径。
 
 容器还会安装 Lua 5.1、Vulkan 实现（例如 Mesa）、FFmpeg、Carla 和 clang（提供 libc++）。
 
