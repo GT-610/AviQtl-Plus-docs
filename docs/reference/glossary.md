@@ -40,7 +40,8 @@ This page is not finished yet.
   time-sensitive commands.
 
 **Project**
-: An `.aviqtl` file containing editing decisions and references to source media.
+: An `.freya` file containing editing decisions and references to source media.
+  Legacy `.aviqtl` projects remain readable and are saved as `.freya` next time.
 
 **Scene**
 : A project editing context with its own timeline content and settings.

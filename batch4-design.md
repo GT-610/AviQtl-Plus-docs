@@ -1,12 +1,12 @@
 # Batch 4 design: object midpoints, media bin, multi-object properties, trim tools
 
-This document is the independent design required by the fourth delivery batch of the
-[UI research](../audits/2026-09-24-slint-ui-aviutl-research.zh-CN.md). It fixes the semantics,
+This document is the independent design required by the fourth delivery batch. It fixes the semantics,
 persistence, undo, and compatibility rules for four editing features before any of them are
 wired to a window. Each section states the rule the code must obey, not an aspiration.
 
 Scope note: this batch is the *editing model* layer only. It is deliberately framework-neutral
-and lives in `aviqtl-core` and `aviqtl-app`, so none of it requires a GPU-backed adapter. The
+and lives in `freya-nle-core` and `freya-nle-app` (the crates formerly called
+`aviqtl-core` and `aviqtl-app`), so none of it requires a GPU-backed adapter. The
 preview transform handles, the docked workspace, and every pixel-level affordance stay in the
 deferred native GUI suite.
 

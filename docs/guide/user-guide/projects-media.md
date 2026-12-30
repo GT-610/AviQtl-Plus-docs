@@ -19,13 +19,15 @@ settings later can alter framing, timing, or output expectations.
 
 ## Project files and source media
 
-An `.aviqtl` project stores editing decisions and references source media by
+An `.freya` project stores editing decisions and references source media by
 path. It does not automatically embed every source file. Keep media in a stable
 project folder and avoid renaming or moving it during an edit.
 
+Legacy `.aviqtl` projects still open; the next save writes `.freya`.
+
 ```text
 my-video/
-├── project.aviqtl
+├── project.freya
 ├── video/
 ├── audio/
 ├── images/

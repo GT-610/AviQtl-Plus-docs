@@ -116,15 +116,16 @@ Parameter encoding:
 | Color | `.rgba`, normalized to 0–1 |
 | Numeric array | Up to four vector components |
 
-Package source may define helper functions but cannot declare `@group`, `@binding`, `@vertex`, `@fragment`, or `@compute`. The host owns all GPU resources and entry points. The complete combined shader is parsed and validated before installation.
+Fragment packages may define helper functions but cannot declare `@group`, `@binding`, `@vertex`, `@fragment`, or `@compute`; the host owns resources and the entry point. A package that sets `"mode": "compute"` in its runtime supplies exactly one `@compute` entry point named `aviqtl_main`, with a `workgroup` tile matching its `@workgroup_size`. See the effect package README for the compute host functions, dispatch count, and limits. The complete combined shader is parsed and validated before installation.
 
 Colors returned by `aviqtl_effect` are straight-alpha RGBA values. The compositor applies object opacity, transforms, masks, blend modes, and premultiplication afterward.
 
 ## Example
 
-The repository contains two validated references:
+The repository contains three validated references:
 
 - [`color-effects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/color-effects) demonstrates a native Effect.
+- [`compute-effects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/compute-effects) demonstrates native compute Effects.
 - [`weather-objects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/weather-objects) demonstrates native rain and snow Objects.
 
 ## Test checklist

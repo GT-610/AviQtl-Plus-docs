@@ -116,15 +116,16 @@ fn aviqtl_effect(
 | 颜色 | `.rgba`，归一化至 0–1 |
 | 数字数组 | 最多填充四个向量分量 |
 
-包源码可以定义辅助函数，但不能声明 `@group`、`@binding`、`@vertex`、`@fragment` 或 `@compute`。所有 GPU 资源与入口点均由宿主管理。安装前会解析并验证合成后的完整着色器。
+片段效果包可以定义辅助函数，但不能声明 `@group`、`@binding`、`@vertex`、`@fragment` 或 `@compute`；GPU 资源与入口点由宿主管理。若包在 runtime 中设置 `"mode": "compute"`，则必须提供一个名为 `aviqtl_main` 的 `@compute` 入口，并让 `workgroup` 瓦片与 `@workgroup_size` 一致。计算着色器的宿主函数、dispatch 次数和限制见效果包 README。安装前会解析并验证合成后的完整着色器。
 
 `aviqtl_effect` 返回直通 Alpha 的 RGBA 值。之后由合成器应用对象不透明度、变换、遮罩、混合模式和预乘处理。
 
 ## 示例
 
-仓库提供两个通过验证的参考包：
+仓库提供三个通过验证的参考包：
 
 - [`color-effects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/color-effects) 演示原生效果。
+- [`compute-effects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/compute-effects) 演示原生计算着色器效果。
 - [`weather-objects`](https://github.com/GT-610/Freya-NLE/tree/main/effect-packages/weather-objects) 演示原生雨雪对象。
 
 ## 测试清单

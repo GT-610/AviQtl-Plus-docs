@@ -28,17 +28,17 @@ editing-model compatibility goals that guide development.
 
 ## Project history
 
-This repository is a fork of [taisho-guy/NeoUtl](https://codeberg.org/taisho-guy/NeoUtl).
+This repository is a fork of [TeamNeoUtl/NeoUtl](https://codeberg.org/TeamNeoUtl/NeoUtl).
 In late May 2026, the original author decided to **reset development** — the
-`main` branch now hosts a new NeoUtl built on **Rust + Slint + wgpu**, while the
+`main` branch now hosts a new NeoUtl built on **Rust + egui + wgpu**, while the
 Qt Quick-based version was moved to the `aviqtl` branch (referred to as
 **AviQtl**).
 
 As a result, three NeoUtl-related projects now exist in parallel:
 
-- **[NeoUtl](https://codeberg.org/taisho-guy/NeoUtl)** — the original project,
-  rebuilt with Rust + Slint + wgpu.
-- **[AviQtl](https://codeberg.org/taisho-guy/NeoUtl/src/branch/aviqtl)** — the
+- **[NeoUtl](https://codeberg.org/TeamNeoUtl/NeoUtl)** — the original project,
+  rebuilt with Rust + egui + wgpu.
+- **[AviQtl](https://codeberg.org/TeamNeoUtl/NeoUtl/src/branch/aviqtl)** — the
   original Qt Quick-based version, continuing as "AviQtl".
 - **Freya NLE (this project)** — a fork that began on the Qt Quick + QRhi + ECS
   approach and moved to **Rust + Slint + wgpu** in 0.8.
@@ -60,7 +60,7 @@ The original author identified fundamental issues with Qt Quick:
 - Real-time processing raised performance concerns.
 
 The original author has since moved to a new technology stack based on
-**Rust + Slint + wgpu**, abandoning the Qt Widgets + SDL3 + bgfx approach that
+**Rust + egui + wgpu**, abandoning the Qt Widgets + SDL3 + bgfx approach that
 was initially planned.
 
 ### How Freya NLE addresses them
@@ -85,13 +85,13 @@ path — one we are committed to maturing into a practical, everyday editing too
 
 The original author and the Freya NLE maintainer keep a friendly relationship.
 If any contribution from Freya NLE proves applicable to the new NeoUtl
-(Rust + Slint + wgpu), it will gladly be submitted upstream. Similarly, both
+(Rust + egui + wgpu), it will gladly be submitted upstream. Similarly, both
 projects hope their innovations can cross-pollinate over time, ultimately
 benefiting all users who seek a modern, powerful, and intuitive AviUtl
 successor.
 
 The old Qt Quick source code remains available on the
-[`aviqtl` branch](https://codeberg.org/taisho-guy/NeoUtl/src/branch/aviqtl), and
+[`aviqtl` branch](https://codeberg.org/TeamNeoUtl/NeoUtl/src/branch/aviqtl), and
 the original author recommends Freya NLE to users who prefer the Qt Quick
 approach.
 

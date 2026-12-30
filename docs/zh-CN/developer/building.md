@@ -33,7 +33,7 @@ python3 BUILD.py --appimage
 # Linux arm64 AppImage
 python3 BUILD.py --appimage --target aarch64-unknown-linux-gnu
 
-# Linux 容器构建环境
+# Linux Arch 兼容归档
 python3 BUILD.py --arch
 
 # macOS Xcode 生成器
@@ -58,6 +58,21 @@ Studio 安装，并拒绝旧工具集。构建还需要 vcpkg。当前参数请�
 
 ## 平台说明
 
+## FFmpeg
+
+发布包链接固定版本的 FFmpeg，而不是主机上的任意版本：主机副本决定运行时系统下限，发行版的 FFmpeg 决定所需的 glibc，Homebrew 的 bottle 决定所需的 macOS 版本。`scripts/build-ffmpeg.sh` 构建这个固定版本：
+
+```bash
+scripts/build-ffmpeg.sh --target x86_64-unknown-linux-gnu
+export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/x86_64-unknown-linux-gnu"
+
+# arm64 AppImage 链接这一份前缀
+scripts/build-ffmpeg.sh --target aarch64-unknown-linux-gnu
+export FFMPEG_DIR="$PWD/.build_tmp/ffmpeg/aarch64-unknown-linux-gnu"
+```
+
+`--target` 接受 `x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`aarch64-apple-darwin` 和 `x86_64-apple-darwin`。它需要 `nasm` 来汇编内核，缺少时会直接失败，而不是悄悄构建一个更慢的编码器。`BUILD.py` 在 macOS 和 AppImage 目标上会自动运行该脚本；手动设置 `FFMPEG_DIR` 时 Cargo 使用你提供的版本。
+
 ### Linux
 
 在 Linux 上，默认使用 distrobox/podman 容器隔离构建环境。
@@ -67,7 +82,8 @@ Studio 安装，并拒绝旧工具集。构建还需要 vcpkg。当前参数请�
    - APT: `sudo apt install distrobox podman python3 git`
    - DNF: `sudo dnf install distrobox podman python3 git`
 2. **构建**
-   - `python3 BUILD.py --arch`
+   - 推荐的可移植构建：`python3 BUILD.py --appimage`
+   - Arch 兼容归档：`python3 BUILD.py --arch`
 3. **运行**
    - `./build/freya-nle`
 
@@ -78,7 +94,7 @@ Studio 安装，并拒绝旧工具集。构建还需要 vcpkg。当前参数请�
 在 macOS 上，`BUILD.py` 通过 Homebrew 检查并安装依赖（pkgconf、FFmpeg 等），然后生成并签名 `.app` 包。
 
 1. **安装依赖**
-   - `brew install python git`
+   - `brew install python git pkgconf nasm`
 2. **构建**
    - `python3 BUILD.py --xcode`
 3. **运行**

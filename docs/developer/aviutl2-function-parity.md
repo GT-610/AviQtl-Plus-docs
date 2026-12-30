@@ -13,8 +13,7 @@ adopted here, which were not, and why — so the same ground does not have to be
 covered twice.
 
 Interface-level alignment is documented separately; this page is about the
-editing model and the feature set behind it. The measured baseline is
-`8c1efccc` (0.7.0-rc.2).
+editing model and the feature set behind it. The current baseline is 0.9.0.
 
 ## How the comparison was made
 
@@ -39,33 +38,33 @@ better. **Adopt** means it is worth doing as AviUtl2 does it. **Adopt,
 differently** means the capability is worth having but the implementation has
 to change. **Not doing** means it does not fit this project.
 
-| Capability | AviUtl2 | Freya NLE before | Verdict |
+| Capability | AviUtl2 | Freya NLE (0.9.0) | Verdict |
 | --- | --- | --- | --- |
 | Internal precision | RGBA16F, PCM32F | wgpu pipeline, float compositing | Keep |
 | Scene operations in undo | Not supported | Scene add/remove/edit all undoable | Keep |
 | Single-window grouping | Yes, detachable, mergeable, tabs | Multiple windows + project tabs + merged workspace | Keep |
-| Frame marks with notes | Yes, list and jump | No | Adopt |
-| Layer settings (per-layer offset and volume) | Yes | No layer offset; only per-object transform | Adopt |
-| Layer name and background colour | Yes | `Layer N` only, no colour | Adopt |
-| Text control characters | A complete set | Plain text and object parameters | Adopt |
-| Parameter references | Cross-effect, cross-layer, with functions | `=` Lua expressions only (AviUtl 1.x style) | Adopt, differently |
-| Effect-level copy/cut/paste | Yes, self and self-and-after | Object clipboard and effect reordering only | Adopt |
-| Per-item presets | Yes | Effect-level presets | Adopt, differently |
-| Creation and initialisation defaults | Yes, can combine by media | No | Adopt |
+| Frame marks with notes | Yes, list and jump | Supported: list, jump, and notes | Keep |
+| Layer settings (per-layer offset and volume) | Yes | Supported: per-layer offset and volume | Keep |
+| Layer name and background colour | Yes | Supported | Keep |
+| Text control characters | A complete set | Supported: positioning, spacing, rotation, scaling, ruby, timing, outline | Keep |
+| Parameter references | Cross-effect, cross-layer, with functions | Supported across effects and layers | Keep |
+| Effect-level copy/cut/paste | Yes, self and self-and-after | Supported from the keyboard and object menu | Keep |
+| Per-item presets | Yes | Supported, including scoped parameters and expressions | Keep |
+| Creation and initialisation defaults | Yes, can combine by media | Supported | Keep |
 | `.object` aliases | Yes | No | Not doing — fragments cover most uses |
-| Object list | Yes | No | Adopt |
-| Object grouping | Yes | No | Adopt |
-| Scene tags with filtering | Yes, `\` hierarchy | No | Adopt |
+| Object list | Yes | Supported | Keep |
+| Object grouping | Yes | Supported | Keep |
+| Scene tags with filtering | Yes, `\` hierarchy | Supported: scene labels and filtering | Keep |
 | Scene reference duplication | Yes | Scene objects, copy semantics unverified | Adopt, differently |
-| Batch export | Yes | Single export with progress | Adopt |
-| Backup history | Interval, limit, recoverable | Crash recovery snapshot only | Adopt, differently |
+| Batch export | Yes | Supported | Keep |
+| Backup history | Interval, limit, recoverable | Supported: interval history, size limits, and cross-project restore | Keep |
 | Menu definition (order, nesting, visibility) | Yes, one mechanism | Fixed menus | Not doing — low value, high test cost |
 | Configurable shortcuts | Yes | Yes, with conflict checking | Keep |
 | Input/output plugin priority | Yes | Goes through FFmpeg, no plugin table | Not doing |
 | Cache size setting | Yes | Backend-managed | Not doing — exposing it only invites misconfiguration |
 | High DPI / GPU selection | Yes | Decided by the platform and wgpu | Not doing |
-| Language files `.aul2` | Yes | gettext `.po` (en, zh, ja) | Keep |
-| Drop-in fonts and emoji | Yes | System fonts, no emoji registration | Adopt, differently |
+| Language files `.aul2` | Yes | gettext `.po` (zh_CN, ja_JP); English is the source language | Keep |
+| Drop-in fonts and emoji | Yes | Supported: system fonts and the emoji folder | Keep |
 | Image, video and audio objects | Yes | Yes | Keep |
 | Group control, camera, frame buffer, scene objects | Yes | Yes | Keep |
 | Image composition and some filters | Yes | Frame buffer objects compose lower layers, but layer count, position and control ownership differ | Keep — no separate object |
@@ -123,16 +122,14 @@ These are excluded because the alternative is worse, not because they are hard:
 
 ## What is still not implemented
 
-The comparison above is closed: no row is left unclassified. Six capabilities
+The comparison above is closed: no row is left unclassified. Four capabilities
 are known gaps rather than decisions, and each costs more than it is worth
 today. They are listed here so a future attempt starts from the reason.
 
 | Capability | Why it stays open |
 | --- | --- |
 | `obj.sx` / `obj.sy` / `obj.sz` | The documentation notes that `zoom` and `aspect` compute differently between old and new script formats, and the Qt frontend only ever had an output side (`sx = baseScale * aspectX`), never an input path. The renderer has independent X/Y/Z scales, but the rule for combining them with `zoom` and `aspect` is undefined; guessing it is how a unit error ships |
-| `obj.effect()` / `obj.draw()` / `obj.setfont()` | These let a script drive drawing. Text scripts currently run before layout; these calls require them to run during drawing, which means redesigning the script sandbox boundary and the render timing — not adding fields |
 | Camera-control lights | Needs layer-plane normals, ten light uniforms, diffuse and specular terms, and shadow ranges. This is a renderer-level change, and correctness cannot be checked without an AviUtl2 reference to compare against |
-| `obj.w` / `obj.h` | The size is a layout result, but the script runs before layout |
 | Dragging palette swatches to reorder | Pure polish, cost exceeds value |
 | Cross-project export batches | Single export and the batch queue already cover the main use; cross-project needs a definition of what merging different projects into one queue means |
 

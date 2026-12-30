@@ -7,7 +7,9 @@ description: What a GPU-less Windows host can and cannot build and run, and wher
 
 Verified on 2026-10-10 on a host whose only display adapter is a WDDM basic display
 driver. Every statement below was executed on that host; nothing is inferred from
-documentation. Companion probe sources live in `no-gpu-probes/` at the repository root.
+documentation. The companion probe crates were retired after those measurements;
+this page remains the recorded result and can be reproduced with a small standalone
+wgpu probe.
 
 ## What such a host has
 

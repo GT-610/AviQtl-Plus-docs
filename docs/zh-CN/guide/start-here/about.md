@@ -21,12 +21,12 @@ Freya NLE 是一款自由、开源的视频编辑软件，继承 **AviUtl 1.10**
 
 ## 项目历史
 
-本仓库是 [taisho-guy/NeoUtl](https://codeberg.org/taisho-guy/NeoUtl) 的 fork。2026 年 5 月底，原作者决定**重置开发**——现在的 `main` 分支已更换为基于 **Rust + Slint + wgpu** 的新 NeoUtl，而原 Qt Quick 版本已移至 `aviqtl` 分支（称为 **AviQtl**）。
+本仓库是 [TeamNeoUtl/NeoUtl](https://codeberg.org/TeamNeoUtl/NeoUtl) 的 fork。2026 年 5 月底，原作者决定**重置开发**——现在的 `main` 分支已更换为基于 **Rust + egui + wgpu** 的新 NeoUtl，而原 Qt Quick 版本已移至 `aviqtl` 分支（称为 **AviQtl**）。
 
 因此，目前有三个 NeoUtl 相关项目并行存在：
 
-- **[NeoUtl](https://codeberg.org/taisho-guy/NeoUtl)** — 使用 Rust + Slint + wgpu 重建的原项目。
-- **[AviQtl](https://codeberg.org/taisho-guy/NeoUtl/src/branch/aviqtl)** — 原 Qt Quick 版本，继续作为 "AviQtl"。
+- **[NeoUtl](https://codeberg.org/TeamNeoUtl/NeoUtl)** — 使用 Rust + egui + wgpu 重建的原项目。
+- **[AviQtl](https://codeberg.org/TeamNeoUtl/NeoUtl/src/branch/aviqtl)** — 原 Qt Quick 版本，继续作为 "AviQtl"。
 - **Freya NLE（本项目）** — 起初沿用 Qt Quick + QRhi + ECS 路线，并在 0.8 迁移到 **Rust + Slint + wgpu** 的 fork。
 
 ## 前端
@@ -41,7 +41,7 @@ Freya NLE 是一款自由、开源的视频编辑软件，继承 **AviUtl 1.10**
 - 与 ECS 架构不兼容，优化困难。
 - 实时处理存在性能隐患。
 
-原作者此后转向基于 **Rust + Slint + wgpu** 的新技术栈，放弃了最初规划的 Qt Widgets + SDL3 + bgfx 方案。
+原作者此后转向基于 **Rust + egui + wgpu** 的新技术栈，放弃了最初规划的 Qt Widgets + SDL3 + bgfx 方案。
 
 ### Freya NLE 的应对方案
 
@@ -55,9 +55,9 @@ Freya NLE 是一款自由、开源的视频编辑软件，继承 **AviUtl 1.10**
 
 ### 与新版 NeoUtl 的关系
 
-原作者与 Freya NLE 维护者保持着友好关系。如果 Freya NLE 的某些贡献对新的 NeoUtl（Rust + Slint + wgpu）适用，会很乐意向上游提交。同样，两个项目的成果有望随着时间的推移相互滋养，最终造福所有寻求现代化、强大且直观的 AviUtl 替代品的用户。
+原作者与 Freya NLE 维护者保持着友好关系。如果 Freya NLE 的某些贡献对新的 NeoUtl（Rust + egui + wgpu）适用，会很乐意向上游提交。同样，两个项目的成果有望随着时间的推移相互滋养，最终造福所有寻求现代化、强大且直观的 AviUtl 替代品的用户。
 
-旧 Qt Quick 源代码仍在 [`aviqtl` 分支](https://codeberg.org/taisho-guy/NeoUtl/src/branch/aviqtl) 可用，原作者也向喜欢 Qt Quick 路线的用户推荐 Freya NLE。
+旧 Qt Quick 源代码仍在 [`aviqtl` 分支](https://codeberg.org/TeamNeoUtl/NeoUtl/src/branch/aviqtl) 可用，原作者也向喜欢 Qt Quick 路线的用户推荐 Freya NLE。
 
 ## 路线图
 
